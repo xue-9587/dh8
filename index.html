@@ -1,704 +1,223 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="color-scheme" content="dark">
-    <meta name="Keywords" content="林熙导航网,林熙网址收录,在线工具,林熙资源网,林熙blog,林熙影院,林熙在线工具,林熙图库,林熙音乐试听网,林熙博客"/>
-    <meta name="description" content="林熙导航网，免费收录实用网址大全！"/>
-    <title>⎛⎝ 林熙导航网 ⎠⎞ 致力于网络资源收集分享平台！</title>
-    <link href="/favicon.ico" rel="icon">
-    <body oncontextmenu=self.event.returnValue=false>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
-    <style>
-    a{
- text-decoration: none;
- }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幻境工坊 · 创意工具集</title>
+<style>
+:root{
+  --bg:#12131b;
+  --surface:#1c1e29;
+  --surface-hi:#232636;
+  --line:rgba(255,255,255,.07);
+  --text:#eef0ff;
+  --muted:#9ba1bd;
+  --p1:#a855f7;
+  --p2:#22d3ee;
+  --shadow:10px 10px 26px rgba(0,0,0,.45), -8px -8px 22px rgba(255,255,255,.035);
+  --shadow-in:inset 5px 5px 14px rgba(0,0,0,.4), inset -5px -5px 14px rgba(255,255,255,.03);
+  --r:22px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(900px 500px at 12% -8%,rgba(168,85,247,.16),transparent 60%),
+    radial-gradient(800px 480px at 92% 4%,rgba(34,211,238,.12),transparent 60%),
+    var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1680px;margin:0 auto;padding:0 clamp(16px,3vw,48px)}
 
-    /* 已移除自定义字体 @font-face 调用，改用系统默认字体 */
-    
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        
-        /* 新拟态基础配色：暗色主背景，统一的阴影色 */
-        body {
-            background: #2d3139;
-            color: #aeb6c2;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            padding: 0;
-            line-height: 1.6;
-            scroll-behavior: smooth;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-        }
-        
-        /* 导航菜单样式 - 新拟态 */
-        .navbar {
-            background: #2d3139;
-            padding: 0 20px;
-            position: relative;
-            z-index: 100;
-            box-shadow: 
-                8px 8px 16px #1f2228,
-                -8px -8px 16px #3b4049;
-            border-radius: 0 0 20px 20px;
-        }
-        
-        .nav-container {
-            max-width: 1600px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 70px;
-        }
-        
-        .logo {
-            color: #cbd2dc;
-            font-size: 1.5rem;
-            font-weight: bold;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        
-        .logo i {
-            color: #8b95a3;
-        }
-        
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 30px;
-        }
-        
-        .nav-links a {
-            color: #aeb6c2;
-            text-decoration: none;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            padding: 8px 15px;
-            border-radius: 10px;
-            position: relative;
-        }
-        
-        .nav-links a:hover {
-            color: #4299e1;
-            box-shadow: 
-                inset 4px 4px 8px #1f2228,
-                inset -4px -4px 8px #3b4049;
-        }
-        
-        .nav-links a.active {
-            color: #4299e1;
-            box-shadow: 
-                inset 4px 4px 8px #1f2228,
-                inset -4px -4px 8px #3b4049;
-        }
-        
-        /* 汉堡菜单按钮 - 新拟态 
-           修复：电脑端默认隐藏，移动端显示 */
-        .menu-toggle {
-            cursor: pointer;
-            font-size: 1.5rem;
-            color: #aeb6c2;
-            width: 45px;
-            height: 45px;
-            border-radius: 50%;
-            display: none; /* 电脑端默认隐藏 */
-            align-items: center;
-            justify-content: center;
-            box-shadow: 
-                4px 4px 8px #1f2228,
-                -4px -4px 8px #3b4049;
-        }
-        
-        .container {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 20px 20px;
-            width: 100%;
-        }
-        
-        /* 网址分类说明 - 新拟态卡片 */
-        .url-category-info {
-            background: #2d3139;
-            border-radius: 16px;
-            padding: 20px 25px;
-            margin-bottom: 20px;
-            box-shadow: 
-                6px 6px 12px #1f2228,
-                -6px -6px 12px #3b4049;
-            width: 100%;
-        }
-        
-        .url-category-info h2 {
-            color: #e2e8f0;
-            margin-bottom: 8px;
-            font-size: 1.3rem;
-        }
-        
-        .url-category-info p {
-            color: #8b95a3;
-            margin-bottom: 0;
-        }
-        
-        /* 网址按钮区域 - 新拟态 */
-        .url-buttons {
-            margin: 10px auto 15px;
-            padding: 25px 20px;
-            max-width: 100%;
-            width: 100%;
-            background: #2d3139;
-            border-radius: 16px;
-            box-shadow: 
-                6px 6px 12px #1f2228,
-                -6px -6px 12px #3b4049;
-        }
-        
-        .url-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr); /* 网页端固定4列 */
-            gap: 20px;
-            width: 100%;
-        }
-        
-        /* 新拟态按钮 */
-        .url-button {
-            display: inline-block;
-            background: #2d3139;
-            border-radius: 12px;
-            color: #aeb6c2;
-            padding: 15px 15px;
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
-            text-align: center;
-            box-shadow: 
-                5px 5px 10px #1f2228,
-                -5px -5px 10px #3b4049;
-            transition: all 0.3s ease;
-            width: 100%;
-            border: none;
-        }
-        
-        .url-button:hover {
-            box-shadow: 
-                inset 4px 4px 8px #1f2228,
-                inset -4px -4px 8px #3b4049;
-            color: #4299e1;
-            transform: translateY(0);
-        }
-        
-        /* 文字广告栏 - 新拟态 */
-        .ad-bar {
-            max-width: 1600px;
-            width: 100%;
-            margin: 15px auto;
-            padding: 0 20px;
-        }
+/* ---------- 顶部 Logo ---------- */
+.site-header{padding:34px 0 30px}
+.brand-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:16px;text-decoration:none;color:inherit}
+.logo-mark{
+  width:62px;height:62px;flex:0 0 62px;
+  display:grid;place-items:center;
+  font-size:30px;line-height:1;
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(168,85,247,.28),rgba(34,211,238,.18)),var(--surface);
+  box-shadow:var(--shadow),inset 0 0 0 1px rgba(255,255,255,.09);
+  position:relative;
+}
+.logo-mark::after{
+  content:"";position:absolute;inset:-1px;border-radius:19px;padding:1.5px;
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:.85;
+}
+.brand-text h1{
+  font-size:clamp(22px,3.4vw,30px);letter-spacing:2px;font-weight:800;
+  background:linear-gradient(100deg,#fff 10%,#d8b4fe 48%,#67e8f9 90%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-text p{font-size:11px;letter-spacing:4px;color:var(--muted);margin-top:5px;text-transform:uppercase}
+.nav{display:flex;gap:10px;flex-wrap:wrap}
+.nav a{
+  padding:10px 18px;border-radius:999px;font-size:13px;color:var(--muted);
+  text-decoration:none;border:1px solid var(--line);background:var(--surface);
+  box-shadow:5px 5px 14px rgba(0,0,0,.3),-4px -4px 12px rgba(255,255,255,.025);
+  transition:.25s;
+}
+.nav a:hover,.nav a.on{color:#fff;border-color:rgba(168,85,247,.5);background:var(--surface-hi)}
 
-        .ad-bar-inner {
-            background: #2d3139;
-            border-radius: 14px;
-            padding: 12px 20px;
-            display: flex;
-            justify-content: space-around;
-            align-items: center;
-            gap: 15px;
-            box-shadow:
-                6px 6px 12px #1f2228,
-                -6px -6px 12px #3b4049;
-            flex-wrap: wrap;
-        }
+/* ---------- 标题区 ---------- */
+.intro{margin:26px 0 34px}
+.intro .kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:2px;
+  color:#c4b5fd;background:rgba(168,85,247,.1);border:1px solid rgba(168,85,247,.25);
+  padding:7px 14px;border-radius:999px;
+}
+.intro h2{font-size:clamp(26px,4.6vw,42px);margin:16px 0 12px;line-height:1.25}
+.intro h2 span{background:linear-gradient(100deg,var(--p1),var(--p2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{color:var(--muted);font-size:14px;line-height:1.8;max-width:640px}
 
-        .ad-item {
-            flex: 1;
-            min-width: 180px;
-            text-align: center;
-            padding: 6px 12px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            color: #aeb6c2;
-            font-size: 0.9rem;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
+/* ---------- 四宫格 ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:28px;padding-bottom:60px}
+.card{
+  border-radius:var(--r);background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow);
+  overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s;
+}
+.card:hover{transform:translateY(-7px);box-shadow:14px 18px 34px rgba(0,0,0,.55),-8px -8px 22px rgba(255,255,255,.04)}
+.preview{
+  position:relative;aspect-ratio:16/9;overflow:hidden;
+  background:linear-gradient(160deg,#242739,#171925);
+}
+.preview svg{width:100%;height:100%;display:block;transition:transform .6s}
+.card:hover .preview svg{transform:scale(1.06)}
+.preview .tag{
+  position:absolute;top:13px;left:13px;font-size:11px;letter-spacing:.5px;
+  padding:6px 11px;border-radius:999px;color:#fff;
+  background:rgba(15,16,24,.62);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.14);
+}
+.preview .emoji{
+  position:absolute;right:13px;bottom:11px;font-size:22px;
+  filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));
+}
+.card-body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;gap:11px}
+.card-body h3{font-size:18px;display:flex;align-items:center;gap:9px}
+.card-body h3 i{font-style:normal;font-size:15px}
+.card-body p{font-size:13px;line-height:1.75;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:2px}
+.chips span{
+  font-size:11px;padding:5px 10px;border-radius:8px;color:#b9bfdb;
+  background:var(--surface-hi);box-shadow:var(--shadow-in);
+}
+.meta{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:14px}
+.meta .stat{font-size:11px;color:#777e9c}
+.btn{
+  font-size:12px;padding:9px 16px;border-radius:999px;color:#fff;text-decoration:none;
+  border:1px solid transparent;
+  background-image:linear-gradient(var(--surface),var(--surface)),linear-gradient(115deg,var(--p1),var(--p2));
+  background-origin:border-box;background-clip:padding-box,border-box;
+  transition:.25s;
+}
+.btn:hover{box-shadow:0 0 20px rgba(168,85,247,.35);transform:translateX(2px)}
 
-        .ad-item:hover {
-            color: #4299e1;
-            box-shadow:
-                inset 3px 3px 6px #1f2228,
-                inset -3px -3px 6px #3b4049;
-        }
+footer{padding:24px 0 38px;text-align:center;color:#676e8b;font-size:12px;letter-spacing:1px;border-top:1px solid var(--line)}
 
-        .ad-item .ad-tag {
-            background: #4299e1;
-            color: #2d3139;
-            font-size: 0.7rem;
-            padding: 2px 6px;
-            border-radius: 4px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 768px) {
-            .ad-bar-inner {
-                gap: 10px;
-            }
-            .ad-item {
-                flex: 0 0 calc(50% - 5px);
-                min-width: 0;
-                width: auto;
-            }
-        }
-
-        /* 返回顶部按钮 - 新拟态 */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            background: #2d3139;
-            color: #8b95a3;
-            width: 60px;
-            height: 60px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            box-shadow: 
-                6px 6px 12px #1f2228,
-                -6px -6px 12px #3b4049;
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            z-index: 99;
-            border: none;
-        }
-        
-        .back-to-top.show {
-            opacity: 1;
-            visibility: visible;
-        }
-        
-        .back-to-top.hide {
-            opacity: 0;
-            visibility: hidden;
-        }
-        
-        .back-to-top:hover {
-            box-shadow: 
-                inset 4px 4px 8px #1f2228,
-                inset -4px -4px 8px #3b4049;
-            color: #4299e1;
-            transform: translateY(0);
-        }
-        
-        /* 底部版权信息 - 新拟态 */
-        footer {
-            background: #2d3139;
-            margin-top: auto;
-            padding: 30px 0;
-            border-radius: 20px 20px 0 0;
-            box-shadow: 
-                inset 8px 8px 16px #1f2228,
-                inset -8px -8px 16px #3b4049;
-        }
-        
-        .copyright {
-            max-width: 1600px;
-            margin: 0 auto;
-            padding: 0 20px;
-            text-align: center;
-            color: #8b95a3;
-            font-size: 0.9rem;
-        }
-        
-        .copyright p {
-            margin: 5px 0;
-        }
-        
-        .copyright a {
-            color: #4299e1;
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-        
-        .copyright a:hover {
-            color: #63b3ed;
-            text-decoration: underline;
-        }
-        
-        /* 响应式适配 */
-        @media (max-width: 1200px) {
-            .container, .nav-container, .copyright, .ad-bar {
-                max-width: 1000px;
-            }
-        }
-        
-        @media (max-width: 768px) {
-            /* 移动端导航菜单 - 显示汉堡按钮 */
-            .menu-toggle {
-                display: flex; /* 移动端显示汉堡图标 */
-            }
-            
-            .nav-links {
-                position: absolute;
-                top: 70px;
-                left: 0;
-                right: 0;
-                background: #2d3139;
-                flex-direction: column;
-                align-items: center;
-                gap: 0;
-                padding: 20px 0;
-                box-shadow: 
-                    8px 8px 16px #1f2228,
-                    -8px -8px 16px #3b4049;
-                transform: translateY(-100%);
-                opacity: 0;
-                transition: all 0.3s ease;
-                pointer-events: none;
-                border-radius: 0 0 20px 20px;
-            }
-            
-            .nav-links.active {
-                transform: translateY(0);
-                opacity: 1;
-                pointer-events: auto;
-            }
-            
-            .nav-links li {
-                margin: 10px 0;
-            }
-            
-            /* 移动端网址按钮 - 每行两个 */
-            .url-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            
-            body {
-                padding: 0;
-            }
-            
-            /* 移动端版权信息 */
-            .copyright {
-                font-size: 0.85rem;
-                padding: 0 15px;
-            }
-            
-            .container, .nav-container, .copyright, .ad-bar {
-                max-width: 100%;
-                padding: 0 15px;
-            }
-        }
-        
-        /* 可选：如果需要电脑端也显示汉堡图标，添加以下样式 */
-        /*
-        @media (min-width: 769px) {
-            .menu-toggle {
-                display: flex; /* 电脑端也显示汉堡图标 */
-                margin-left: 20px;
-            }
-            .nav-links {
-                display: none; /* 隐藏默认导航，只保留汉堡菜单 */
-            }
-            .nav-links.active {
-                display: flex;
-                position: absolute;
-                top: 70px;
-                right: 20px;
-                left: auto;
-                width: 200px;
-            }
-        }
-        */
-    </style>
-    <script type="text/javascript">
-        document.addEventListener('DOMContentLoaded', function() {
-            // 导航菜单切换功能
-            const menuToggle = document.querySelector('.menu-toggle');
-            const navLinks = document.querySelector('.nav-links');
-            
-            menuToggle.addEventListener('click', function() {
-                navLinks.classList.toggle('active');
-                // 切换图标（汉堡/叉号）
-                const icon = menuToggle.querySelector('i');
-                if (icon.classList.contains('fa-bars')) {
-                    icon.classList.remove('fa-bars');
-                    icon.classList.add('fa-times');
-                } else {
-                    icon.classList.remove('fa-times');
-                    icon.classList.add('fa-bars');
-                }
-            });
-            
-            // 返回顶部功能增强
-            const backToTopButton = document.createElement('div');
-            backToTopButton.className = 'back-to-top hide';
-            backToTopButton.innerHTML = '<i class="bi bi-rocket-fill"></i>';
-            document.body.appendChild(backToTopButton);
-            
-            // 滚动事件监听
-            let lastScrollTop = 0;
-            const scrollThreshold = 200;
-            
-            window.addEventListener('scroll', function() {
-                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                
-                if (scrollTop > scrollThreshold && scrollTop > lastScrollTop) {
-                    backToTopButton.classList.remove('hide');
-                    backToTopButton.classList.add('show');
-                } else if (scrollTop <= scrollThreshold || scrollTop < lastScrollTop - 50) {
-                    backToTopButton.classList.remove('show');
-                    backToTopButton.classList.add('hide');
-                }
-                
-                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
-            });
-            
-            // 点击返回顶部
-            backToTopButton.addEventListener('click', function() {
-                const scrollToTop = () => {
-                    const position = window.pageYOffset || document.documentElement.scrollTop;
-                    
-                    if (position > 0) {
-                        window.requestAnimationFrame(scrollToTop);
-                        window.scrollTo(0, position - Math.max(20, position / 10));
-                    }
-                };
-                
-                scrollToTop();
-            });
-        });
-    </script>
+@media(max-width:600px){
+  .site-header{padding-top:24px}
+  .brand-row{align-items:flex-start}
+  .nav{width:100%}
+  .nav a{flex:1;text-align:center;padding:10px 8px}
+  .grid{gap:18px}
+}
+</style>
 </head>
 <body>
-    <!-- 导航菜单 -->
-    <nav class="navbar">
-        <div class="nav-container">
-            <a href="/index.html" class="logo">
-            <img src="/logo.png" width="250" height="50" alt="" />
-            </a>
-            <ul class="nav-links">
-                <li><a href="./" class="active"><i class="bi bi-browser-firefox"></i> 网站首页</a></li>
-                <li><a href="/blog.html"><i class="bi bi-reddit"></i> 个人博客</a></li>
-                <li><a href="/epic.html"><i class="bi bi-controller"></i> Epic限免</a></li>
-                <li><a href="/mp3.html"><i class="bi bi-earbuds"></i> 音乐试听</a></li>
-                <li><a href="/video.html"><i class="bi bi-camera-reels"></i> 电影推荐</a></li>
-                <li><a href="/tool.html"><i class="bi bi-tools"></i> 在线工具</a></li>
-                <li><a href="/ly.html"><i class="bi bi-easel2"></i> 春晚直播</a></li>
-                <li><a href="/ds.html"><i class="bi bi-cup-hot"></i> 赞助打赏</a></li>
-            </ul>
-            <div class="menu-toggle">
-                <i class="bi bi-filter-circle-fill"></i>
-            </div>
-        </div>
-    </nav>
+<div class="wrap">
 
-    <!-- 顶部快捷网址按钮（四个） -->
-    <div class="container" style="margin-top:20px;">
-        <div class="url-buttons">
-            <div class="url-grid">
-            <a href="https://57dh.sylu.cc/" target="_blank" class="url-button"> <i class="bi bi-android2" style="color: #006400;"></i> app下载 </a>
-            <a href="https://57zy.sylu.cc/" target="_blank" class="url-button"><i class="bi bi-balloon-heart"></i> 影游编辑器</a>
-            <a href="" target="_blank" class="url-button"><i class="bi bi-balloon-heart"></i> 必应搜：林熙导航网</a>
-            <a href="" target="_blank" class="url-button"><i class="bi bi-balloon-heart"></i> QQ：1845637745</a>
-            </div>
+  <header class="site-header">
+    <div class="brand-row">
+      <a class="brand" href="#">
+        <div class="logo-mark">🌀</div>
+        <div class="brand-text">
+          <h1>幻境工坊</h1>
+          <p>Dreamscape Studio</p>
         </div>
+      </a>
+      <nav class="nav">
+        <a class="on" href="#">首页</a>
+        <a href="#works">作品</a>
+        <a href="#">文档</a>
+        <a href="#">关于</a>
+      </nav>
     </div>
+  </header>
 
-    <!-- 文字广告栏 -->
-    
-    <div class="container">
-        <!-- 网址分类说明一 -->
-        <div class="url-category-info">
-            <h2><i class="bi bi-fire" style="color: #FA8072;"></i> <span style="color: #FA8072;">常用资源网站</span> </h2>
-            <p>以下是精选的常用资源网站链接，点击即可在新窗口打开相应网站。</p>
-            <p><i class="bi bi-vimeo" style="color: #A0522D;"></i> 本站备用域名如下：57dh.sylu.cc丨57dh.ccwu.cc 或 必应搜索 "林熙导航网"即可访问！</p>
-            <p><i class="bi bi-android2" style="color: #006400;"></i> 点击下载官网手机app </p>
-        </div>
-        
-        <!-- 网址按钮区域 - 固定四个按钮 -->
-        <div class="url-buttons">
-            <div class="url-grid">
-                <a href="https://cn.bing.com/search?q=site:57dh.sylu.cc+%e6%9e%97%e7%86%99%e5%af%bc%e8%88%aa%e7%bd%91&form=DLINKR" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 每日必点</a>
-                <a href="https://zoneabc.net/register?invite=b72526b30b564a8c89e4bded6b41cb25" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 免费域名一</a>
-                <a href="https://dnsexit.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 免费域名二</a>
-                <a href="https://yandex.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 雅虎搜索</a>
-                <a href="https://ttsmaker.cn/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 马克配音</a>
-                <a href="https://www.aigei.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 爱给网</a>
-                <a href="https://miankoutupian.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 免扣图片网</a>
-                <a href="https://magiceraser.org/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 免费去水印</a>
-                <a href="https://www.audiocutter.org/zh/audio-converter" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 音频转换器</a>
-                <a href="http://music.2t58.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 爱听音乐网</a>
-                <a href="https://www.koukoutu.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 扣图图</a>
-                <a href="https://easylink.cc/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 简单云链</a>
-                <a href="http://sk.sskgame.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> SK投屏助手</a>
-                <a href="https://zhishuzhan.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 短视频解析</a>
-                <a href="https://byruthub.org/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 俄罗斯单机</a>
-                <a href="https://www.linshi-email.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> 临时邮箱</a>
-                <a href="https://icons.bootcss.com/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> icons图标</a>
-                <a href="https://img.remit.ee/" target="_blank" class="url-button"><i class="bi bi-browser-edge"></i> remit图床</a>
-                
-            </div>
-        </div>
-    </div>
-              
-    <div class="container">
-        <!-- 网址分类说明二 -->
-        <div class="url-category-info">
-            <h2><i class="bi bi-fan" style="color: #556B2F;"></i>  <span style="color: #556B2F;">AI资源网站</span> </h2>
-            <p>以下是精选的AI视频，图片，音频生成工具网，点击即可在新窗口打开相应网站。</p>
-        </div>
-        
-        <!-- 网址按钮区域 - 固定四个按钮 -->
-        <div class="url-buttons">
-            <div class="url-grid">
-                <a href="https://www.qianwen.com/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  千问通义</a>
-                <a href="https://www.doubao.com/chat/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  豆包AI</a>
-                <a href="https://chatglm.cn/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  智谱清言</a>
-                <a href="https://musichero.ai/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  AI音乐生成</a>
-                <a href="https://www.haimian.com/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  海绵AI音乐</a>
-                <a href="https://app.klingai.com/cn/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  可灵AI</a>
-                <a href="https://hailuoai.video/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  海螺AI</a>
-                <a href="https://57zy.lanzout.com/iuYZR4ah5dvg" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  AI换脸</a>
-                <a href="https://jimeng.jianying.com/ai-tool/home/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  即梦AI</a>
-                <a href="https://vocalremover.org/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  分离人声</a>
-                <a href="https://www.talkingavatar.ai/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  AI影音克隆</a>
-                <a href="https://dessi.co/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  AI去衣</a>
-                <a href="https://www.vocu.ai/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  睿声克隆</a>
-                <a href="https://www.text-to-speech.cn/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  文本转语音</a>
-                <a href="https://dubbing.tech/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  大饼AI</a>
-                <a href="https://app.goenhance.ai/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  画质增强</a>
-                <a href="https://nicevoice.org/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  AI声音克隆</a>
-                <a href="https://app.dubbingx.com/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  智声云配</a>
-                <a href="https://www.liblib.art/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i>  哩布哩布</a>
-                <a href="https://57zy.sylu.cc/" target="_blank" class="url-button"><i class="bi bi-browser-firefox"></i> 影游编辑器</a>
-            </div>
-        </div>
-    </div>
-            
-    <div class="container">
-        <!-- 网址分类说明三 -->
-        <div class="url-category-info">
-            <h2><i class="bi bi-collection-play" style="color: #4169E1;"></i>  <span style="color: #4169E1;">影视资源采集站</span> </h2>
-            <p>以下是精选的影视资源采集站点，点击即可在新窗口打开相应网站。</p>
-        </div>
-        <!-- 网址按钮区域 - 固定四个按钮 -->
-        <div class="url-buttons">
-            <div class="url-grid">
-                <a href="https://www.haohuazy.com/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  豪华资源站</a>
-                <a href="https://ukuzy.com/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  U酷资源站</a>
-                <a href="https://mtzy5.com/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  茅台资源站</a>
-                <a href="https://www.wujinzy.com/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  无尽资源站</a>
-                <a href="https://www.hongniuziyuan.com/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  红牛资源站</a>
-                <a href="https://ryzy.tv/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i> 如意资源站</a>
-                <a href="https://1080zyk.com/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  1080资源站</a>
-                <a href="https://bfzy.tv/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  暴风资源站</a>
-                <a href="https://dbzy.tv/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  豆瓣资源站</a>
-                <a href="https://www.askzyuan.cc/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  奥斯卡资源站</a>
-                <a href="https://www.nxxzyuan.cc/" target="_blank" class="url-button"><i class="bi bi-collection-play"></i>  奶香资源站</a>
-            </div>
-        </div>
-    </div>
-            
-    <div class="container">
-        <!-- 网址分类说明四 -->
-        <div class="url-category-info">
-            <h2><i class="bi bi-badge-4k" style="color: #6A5ACD;"></i>  <span style="color: #6A5ACD;">在线无水印观影</span> </h2>
-            <p>以下是各大无水印影视在线观看平台，点击即可在新窗口打开相应网站。</p>
-        </div>     
-        <!-- 网址按钮区域 - 固定四个按钮 -->
-        <div class="url-buttons">
-            <div class="url-grid">
-                <a href="https://www.nivod.vip/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 泥视频</a>
-                <a href="https://www.gmy.cc/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 剧迷TV</a>
-                <a href="https://www.netflixgc.com/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 奈飞工厂</a>
-                <a href="https://www.dalvdm.cc/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 打驴动漫</a>
-                <a href="https://www.ayfox.com/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 爱壹帆</a>
-                <a href="https://www.wangfei.tv/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 网飞TV</a>
-                <a href="https://ylsp.tv/" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 永乐视频</a>
-                <a href="https://jx.xmflv.cc/?url=" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 虾米解析</a>
-                <a href="https://www.jiexila.com/?url=" target="_blank" class="url-button"><i class="bi bi-badge-4k"></i> 云解析</a>
-            </div>
-        </div>
-    </div>
-    
-    <div class="container">
-        <!-- 网址分类说明五 -->
-        <div class="url-category-info">
-            <h2><i class="bi bi-cloud-check-fill" style="color: #FFB6C1;"></i>  <span style="color: #FFB6C1;">免费PHP空间主机</span> </h2>
-            <p>以下是各大免费注册使用PHP空间平台，点击即可在新窗口打开相应网站。</p>
-        </div>
-        
-        <!-- 网址按钮区域 - 固定四个按钮 -->
-        <div class="url-buttons">
-            <div class="url-grid">
-                <a href="https://free.3v.do/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> 三维免费空间</a>
-                <a href="https://www.swb.cc/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> swb免费主机</a>
-                <a href="https://www.vmhost.cc/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> Vmhost免费主机</a>
-                <a href="https://www.freehostcn.com/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> 承影免费主机</a>
-                <a href="https://idc.a2088.cn/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> 浅笑云主机</a>
-                <a href="https://nodehost.ca/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> nodehost虚拟主机</a>
-                <a href="https://cn.cgiwebhost.com/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> CGl虚拟主机</a>
-                <a href="https://www.serv00.com/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> serv00免费主机</a>
-                <a href="https://googiehost.com/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> googiehost托管</a>
-                <a href="https://www.infinityfree.com/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> infinityfree托管</a>
-                <a href="https://myownfreehost.net/" target="_blank" class="url-button"><i class="bi bi-cloud-check"></i> 主机托管代理</a>
-            </div>
-        </div>
-    </div>
-    
-    <div class="container">
-        <!-- 网址分类说明六 -->
-        <div class="url-category-info">
-            <h2><i class="bi bi-vimeo" style="color: #A0522D;"></i>  <span style="color: #A0522D;">本站备用域名</span> </h2>
-            <p>以下是本站备用访问域名，点击即可在新窗口打开相应网站。</p>
-        </div>
-        
-        <!-- 网址按钮区域 - 固定四个按钮 -->
-        <div class="url-buttons">
-            <div class="url-grid">
-                <a href="https://57dh.sylu.cc/" target="_blank" class="url-button"><i class="bi bi-balloon-heart" style="color: #FFA07A;"></i> 主站域名：57dh.sylu.cc</a>
-                <a href="https://57dh.ccwu.cc/" target="_blank" class="url-button"><i class="bi bi-balloon-heart" style="color: #FFA07A;"></i> 备用域名：57dh.ccwu.cc</a>
-            </div>
-        </div>
-    </div>
-        
-    <!-- 底部版权信息 -->
-    <footer>
-        <div class="copyright">
-            <p> <i class="bi bi-cc-circle-fill"></i> <a href="./" target="_blank">林熙导航网</a> 版权所有 <a href="https://github.com/xue-9587/57dh" target="_blank" rel="noopener"><i class="bi-github" role="img" aria-label="GitHub"></i></a> </p>
-            <p>本站提供的工具仅供学习交流使用，请勿用于商业用途</p>
-            <p><i class="bi bi-tencent-qq"></i> <i class="bi bi-1-square-fill"></i> <i class="bi bi-8-square-fill"></i> <i class="bi bi-4-square-fill"></i> <i class="bi bi-5-square-fill"></i> <i class="bi bi-6-square-fill"></i> <i class="bi bi-3-square-fill"></i> <i class="bi bi-7-square-fill"></i> <i class="bi bi-7-square-fill"></i> <i class="bi bi-4-square-fill"></i> <i class="bi bi-5-square-fill"></i> </p>
-            <p><a href="/icp" target="_blank"><i class="bi bi-browser-firefox" style="color: #a79552;"></i> 萌ICP备10000000号-1</a></p>
-        </div>
-    </footer>
+  <section class="intro">
+    <div class="kicker">⚡ 零依赖 · 浏览器直开</div>
+    <h2>把灵感，变成可以<br><span>亲手把玩的作品</span></h2>
+    <p>四个轻量创作工具，从分支剧情到声音可视化，打开浏览器就能开始。暗色界面，随屏幕自适应。</p>
+  </section>
 
-    <!-- 网址按钮：点击先进入独立倒计时跳转页，3 秒后自动跳转目标站 -->
-    <script>
-        document.querySelectorAll('.url-button').forEach(function (btn) {
-            btn.addEventListener('click', function (e) {
-                e.preventDefault();
-                var href = btn.getAttribute('href');
-                if (href && /^https?:\/\//i.test(href)) {
-                    window.open('tz.html?to=' + encodeURIComponent(href), '_blank');
-                } else {
-                    window.location.href = href;
-                }
-            });
-        });
-    </script>
+  <main class="grid" id="works">
+
+    <!-- 卡片 1 -->
+    <article class="card">
+      <div class="preview">
+
+      </div>
+      <div class="card-body">
+        <h3><i>🎬</i>互动影游编辑器</h3>
+        <p>拖拽节点编织分支剧情，变量与标志位驱动多重结局，一键导出单文件 HTML 播放器。</p>
+        <div class="chips"><span>节点图</span><span>变量系统</span><span>HTML 导出</span></div>
+        <div class="meta"><span class="stat">v2.4 · 已更新</span><a class="btn" href="/dy">打开项目 →</a></div>
+      </div>
+    </article>
+
+    <!-- 卡片 2 -->
+    <article class="card">
+      <div class="preview">
+
+      </div>
+      <div class="card-body">
+        <h3><i>🎧</i>有声小说系统</h3>
+        <p>每行一个音频 URL 自动解析成章节，自适应暗色阅读器，支持后台播放与进度记忆。</p>
+        <div class="chips"><span>URL 解析</span><span>章节管理</span><span>单文件 PHP</span></div>
+        <div class="meta"><span class="stat">v1.8 · 已更新</span><a class="btn" href="#">打开项目 →</a></div>
+      </div>
+    </article>
+
+    <!-- 卡片 3 -->
+    <article class="card">
+      <div class="preview">
+
+      </div>
+      <div class="card-body">
+        <h3><i>🎵</i>音乐可视化试听</h3>
+        <p>音频频谱实时驱动光效律动，支持本地与在线音源，沉浸式播放器与波形交互体验。</p>
+        <div class="chips"><span>Canvas 频谱</span><span>实时渲染</span><span>零依赖</span></div>
+        <div class="meta"><span class="stat">v1.2 · 已更新</span><a class="btn" href="#">打开项目 →</a></div>
+      </div>
+    </article>
+
+    <!-- 卡片 4 -->
+    <article class="card">
+      <div class="preview">
+
+      </div>
+      <div class="card-body">
+        <h3><i>🌀</i>屏幕滤镜渲染</h3>
+        <p>叠加色彩映射、暗角与光晕，实时预览画面风格，参数可调，适配游戏与网页场景。</p>
+        <div class="chips"><span>色彩映射</span><span>实时预览</span><span>参数预设</span></div>
+        <div class="meta"><span class="stat">v1.0 · 已更新</span><a class="btn" href="#">打开项目 →</a></div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer>🌀 幻境工坊 · 用浏览器创造，用想象力兜底</footer>
+</div>
 </body>
 </html>
